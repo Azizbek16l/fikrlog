@@ -1,0 +1,15 @@
+# /etc/systemd/system/gunicorn.service
+# systemctl enable gunicorn && systemctl start gunicorn && systemctl status gunicorn
+[Unit]
+Description=Gunicorn web server
+After=network.target
+
+[Service]
+ExecStart=/root/fikrlog/venv/bin/gunicorn app:app -b :4200 --workers 4
+WorkingDirectory=/root/fikrlog
+Type=notify
+Restart=always
+
+[Install]
+WantedBy=default.target
+RequiredBy=network.target
